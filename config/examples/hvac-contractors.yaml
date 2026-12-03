@@ -1,0 +1,51 @@
+# Example: independent HVAC contractors across a few Southwest metros.
+# Copy it to config/search.yaml (`python run.py init --from <this file>`) and edit.
+# Every field is explained in docs/CONFIG.md.
+
+name: hvac-contractors-southwest
+
+# ---- Stage 10: what to search for, and where ----------------------------------------------
+search:
+  # Search terms, exactly as you'd type them into Google Maps. Several phrasings find more
+  # businesses; overlapping results are merged in stage 20.
+  queries:
+    - hvac contractor
+    - air conditioning repair
+    - heating and cooling company
+  # Location strings: "City, State, Country". Google decides the radius around each, so split
+  # big metros into suburbs (as here) rather than raising max_pages.
+  territories:
+    - Phoenix, Arizona, United States
+    - Mesa, Arizona, United States
+    - Tucson, Arizona, United States
+    - Albuquerque, New Mexico, United States
+    - Las Vegas, Nevada, United States
+  zip_codes: []              # e.g. ["85004", "85251"]; searched as "<zip>, United States"
+  zip_country: United States
+  country: us                # Google country code for the search
+  max_pages: 3               # up to ~20 listings per page, 1 Serper credit per page
+
+# ---- Stage 30: who to keep ----------------------------------------------------------------
+filters:
+  require_website: true      # a real website, not just a Facebook or Yelp page
+  require_phone: true
+  min_reviews: 10            # an established business
+  max_reviews: 3000          # skip household-name brands
+  min_rating: 3.5
+  max_locations: 10          # drop national chains; 2-10 locations = a regional operator
+  categories_any: [hvac, air conditioning, heating, mechanical, contractor]
+  exclude_categories: [supply, wholesaler, store]
+  exclude_names: [home depot, lowe's, sears]
+  exclude_domains: []
+
+# ---- Stage 40: free enrichment -----------------------------------------------------------
+enrich:
+  mx: true                   # inbox provider from MX records
+  website_scan: true         # emails on the company's own site (homepage, /contact, /about)
+  website_pages: 3
+
+# ---- Stage 50: who runs it (optional, needs PROSPEO_API_KEY) -------------------------------
+owner:
+  enabled: true
+  # Earlier = preferred. Matched as "title contains".
+  titles: [owner, founder, president, ceo, general manager, operations manager]

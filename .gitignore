@@ -1,0 +1,23 @@
+# secrets
+.env
+.env.*
+!.env.example
+
+# your data: databases, caches and exports hold real companies and people
+data/*
+!data/.gitkeep
+exports/*
+!exports/.gitkeep
+config/search.yaml
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# os / editors
+.DS_Store
+.idea/
+.vscode/
+.claude/settings.local.json

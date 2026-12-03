@@ -1,0 +1,36 @@
+# Example: dental practices in one metro, searched by ZIP code for dense coverage.
+# Shows a single-metro search, a different category, and the owner lookup switched off.
+
+name: dental-clinics-metro
+
+search:
+  queries:
+    - dentist
+    - family dentistry
+    - orthodontist
+  # One metro split into ZIP codes: each is its own search area, so coverage stays dense.
+  territories: []
+  zip_codes: ["85004", "85006", "85008", "85012", "85014", "85016", "85018", "85020"]
+  zip_country: United States
+  country: us
+  max_pages: 2
+
+filters:
+  require_website: true
+  require_phone: true
+  min_reviews: 20
+  min_rating: 4.0
+  max_locations: 5           # independent practices and small groups, not national DSOs
+  categories_any: [dent, orthodon]
+  exclude_categories: [lab, supply]
+  exclude_names: []
+  exclude_domains: []
+
+enrich:
+  mx: true
+  website_scan: true
+  website_pages: 2
+
+owner:
+  enabled: false             # practices are often run by the dentist; switch on to look them up
+  titles: [owner, dentist, dds, dmd, practice manager, office manager]
